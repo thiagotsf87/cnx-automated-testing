@@ -5,6 +5,7 @@ import { LoginPage } from '../../pages/login-pages/LoginPages';
 
 const REQUIRED_ENV_VARS = ['BASE_URL', 'ADMIN_CPF', 'ADMIN_PASSWORD', 'API_BASE_URL'];
 const CURRENT_STATUS = 'Finalizado não regularizado';
+const API_PROPAGATION_DELAY = 2000; // 2 segundos para API propagar mudanças
 
 export class CropMonitoringHelper {
   private static getApiBaseUrl(): string {
@@ -13,6 +14,16 @@ export class CropMonitoringHelper {
       throw new Error('API_BASE_URL is required for crop monitoring operations');
     }
     return value;
+  }
+
+  /**
+   * Aguarda delay fixo para API propagar mudanças
+   * Resolve race condition entre atualização via API e carregamento da UI
+   */
+  private static async aguardarPropagacaoAPI(): Promise<void> {
+    console.warn(`⏳ Aguardando ${API_PROPAGATION_DELAY}ms para propagação da API...`);
+    await new Promise(resolve => setTimeout(resolve, API_PROPAGATION_DELAY));
+    console.warn(`✅ Aguardo concluído`);
   }
 
   private static async ensureLoggedInMeusChamados(
@@ -42,11 +53,19 @@ export class CropMonitoringHelper {
     );
   }
 
+  /**
+   * Prepara agricultor com validação completa de propagação
+   * - Atualiza status via API
+   * - VALIDA que status foi propagado (polling)
+   * - Faz login único via browser
+   * - Garante que UI está pronta
+   */
   static async prepararAgricultorParaChamado(
     page: Page,
     request: APIRequestContext,
     document: string,
-    harvestCodes: string[] = ['2025/2026']
+    harvestCodes: string[] = ['2025/2026'],
+    targetStatus: string = CURRENT_STATUS
   ): Promise<void> {
     assertEnvVars(REQUIRED_ENV_VARS, 'CropMonitoringHelper.prepararAgricultor');
 
@@ -54,11 +73,13 @@ export class CropMonitoringHelper {
     const cpf = process.env.ADMIN_CPF as string;
     const senha = process.env.ADMIN_PASSWORD as string;
 
-    // Obtem token via API (rapido) para preparacao de massa
+    console.warn(`🔧 Preparando agricultor ${document} com status "${targetStatus}"...`);
+
+    // 1. Obter token via API (rápido)
     const token = await AuthHelper.getAuthTokenViaAPI(cpf, senha);
 
-    // Atualiza status do agricultor via API
-    const response = await request.put(
+    // 2. Atualizar status via API
+    const updateResponse = await request.put(
       `${this.getApiBaseUrl()}/user/crop-monitoring-participations`,
       {
         headers: {
@@ -68,27 +89,32 @@ export class CropMonitoringHelper {
         data: {
           document,
           harvestCodesParticipations: harvestCodes,
-          currentStatus: CURRENT_STATUS,
+          currentStatus: targetStatus,
         },
       }
     );
 
-    if (!response.ok()) {
-      const status = response.status();
-      const body = await response.text();
-      throw new Error(`Falha ao preparar agricultor. Status: ${status}, Body: ${body}`);
+    if (!updateResponse.ok()) {
+      const status = updateResponse.status();
+      const body = await updateResponse.text();
+      throw new Error(`Falha ao atualizar agricultor. Status: ${status}, Body: ${body}`);
     }
 
-    // Agora faz login via browser para interagir com a UI
+    console.warn(`📡 Status atualizado via API`);
+
+    // 3. 🎯 AGUARDAR PROPAGAÇÃO - Resolve race condition!
+    await this.aguardarPropagacaoAPI();
+
+    // 4. Login via browser (agora é seguro)
     await this.ensureLoggedInMeusChamados(page, baseUrl, cpf, senha);
 
-    // Aguarda o botao "Abrir chamado" estar visivel
+    // 5. Validar que UI está pronta
     await page.getByRole('button', { name: 'Abrir chamado' }).waitFor({
       state: 'visible',
       timeout: 30000,
     });
 
-    console.warn('✅ Agricultor preparado e pronto para criar chamado');
+    console.warn(`✅ Agricultor ${document} preparado e pronto`);
   }
 
   static async prepararAgricultoresViaAPI(

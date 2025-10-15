@@ -150,6 +150,7 @@ export class SeedReservedLegalPage {
    */
   async buscarEVerificarAgricultor(documento: string): Promise<void> {
     await this.inputCpfCnpj.click();
+    await this.inputCpfCnpj.press('Control+a');
     await this.inputCpfCnpj.fill(documento);
     await this.buttonVerificarDocumento.click();
 
@@ -253,6 +254,10 @@ export class SeedReservedLegalPage {
 
     // Fazer upload do arquivo
     await this.inputFileUpload.setInputFiles(caminhoArquivo);
+
+    // Aguarda processamento do upload (tempo para o arquivo ser exibido e processado)
+    // eslint-disable-next-line playwright/no-wait-for-timeout
+    await this.page.waitForTimeout(2000);
 
     // Avança para próxima etapa
     await this.buttonAvancar.scrollIntoViewIfNeeded();
