@@ -1,41 +1,24 @@
 import { test, expect } from '../../../support/fixtures/auth.fixture';
 import { assertEnvVars } from '@/support/utils/env';
 import { CropMonitoringHelper } from '@/support/services/crop-monitoring.helper';
+import { getAgricultor } from '@/support/utils/env-agricultores';
 import { APIRequestContext } from '@playwright/test';
 
-assertEnvVars(
-  [
-    'AGRICULTOR_TESTE_1',
-    'AGRICULTOR_TESTE_2',
-    'AGRICULTOR_TESTE_3',
-    'AGRICULTOR_TESTE_4',
-    'AGRICULTOR_TESTE_5',
-    'AGRICULTOR_TESTE_6',
-    'AGRICULTOR_TESTE_7',
-    'AGRICULTOR_TESTE_8',
-    'AGRICULTOR_TESTE_9',
-    'AGRICULTOR_TESTE_10',
-    'AGRICULTOR_TESTE_11',
-    'AGRICULTOR_TESTE_12',
-    'ADMIN_CPF',
-    'ADMIN_PASSWORD',
-    'API_BASE_URL',
-  ],
-  'createTicketApi.spec.ts'
-);
+assertEnvVars(['ADMIN_CPF', 'ADMIN_PASSWORD', 'API_BASE_URL'], 'createTicketApi.spec.ts');
 
-const AGRICULTOR_1 = process.env.AGRICULTOR_TESTE_1 as string;
-const AGRICULTOR_2 = process.env.AGRICULTOR_TESTE_2 as string;
-const AGRICULTOR_3 = process.env.AGRICULTOR_TESTE_3 as string;
-const AGRICULTOR_4 = process.env.AGRICULTOR_TESTE_4 as string;
-const AGRICULTOR_5 = process.env.AGRICULTOR_TESTE_5 as string;
-const AGRICULTOR_6 = process.env.AGRICULTOR_TESTE_6 as string;
-const AGRICULTOR_7 = process.env.AGRICULTOR_TESTE_7 as string;
-const AGRICULTOR_8 = process.env.AGRICULTOR_TESTE_8 as string;
-const AGRICULTOR_9 = process.env.AGRICULTOR_TESTE_9 as string;
-const AGRICULTOR_10 = process.env.AGRICULTOR_TESTE_10 as string;
-const AGRICULTOR_11 = process.env.AGRICULTOR_TESTE_11 as string;
-const AGRICULTOR_12 = process.env.AGRICULTOR_TESTE_12 as string;
+// Usando pool de agricultores por status com validação
+const AGRICULTOR_1 = getAgricultor('Finalizado não regularizado', 0, 'createTicketApi.spec.ts');
+const AGRICULTOR_2 = getAgricultor('Finalizado não regularizado', 1, 'createTicketApi.spec.ts');
+const AGRICULTOR_3 = getAgricultor('Finalizado não regularizado', 2, 'createTicketApi.spec.ts');
+const AGRICULTOR_4 = getAgricultor('Finalizado não regularizado', 3, 'createTicketApi.spec.ts');
+const AGRICULTOR_5 = getAgricultor('Finalizado não regularizado', 4, 'createTicketApi.spec.ts');
+const AGRICULTOR_6 = getAgricultor('Definindo auditor', 0, 'createTicketApi.spec.ts');
+const AGRICULTOR_7 = getAgricultor('Definindo auditor', 1, 'createTicketApi.spec.ts');
+const AGRICULTOR_8 = getAgricultor('Definindo auditor', 2, 'createTicketApi.spec.ts');
+const AGRICULTOR_9 = getAgricultor('Definindo auditor', 3, 'createTicketApi.spec.ts');
+const AGRICULTOR_10 = getAgricultor('Definindo auditor', 4, 'createTicketApi.spec.ts');
+const AGRICULTOR_11 = getAgricultor('Em agendamento', 0, 'createTicketApi.spec.ts');
+const AGRICULTOR_12 = getAgricultor('Em agendamento', 1, 'createTicketApi.spec.ts');
 const API_BASE_URL = process.env.API_BASE_URL as string;
 
 test.describe('Testes de criação de chamado por backend', () => {

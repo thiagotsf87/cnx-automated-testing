@@ -2,25 +2,16 @@
 import { assertEnvVars } from '@/support/utils/env';
 import { CropMonitoringHelper } from '../../../support/services/crop-monitoring.helper';
 import { CropMonitoringPage } from '../../../pages/crop-monitoring-pages/CropMonitoringPages';
+import { getAgricultor } from '../../../support/utils/env-agricultores';
 
-const requiredAgricultorEnvs = ['AGRICULTOR_TESTE_1', 'AGRICULTOR_TESTE_2', 'AGRICULTOR_TESTE_3'];
-assertEnvVars(requiredAgricultorEnvs, 'createTicket.spec.ts');
+assertEnvVars(['ADMIN_CPF', 'ADMIN_PASSWORD', 'BASE_URL', 'API_BASE_URL'], 'createTicket.spec.ts');
 
-const agricultores = {
-  teste1: process.env.AGRICULTOR_TESTE_1 as string,
-  teste2: process.env.AGRICULTOR_TESTE_2 as string,
-  teste3: process.env.AGRICULTOR_TESTE_3 as string,
-};
-
-test.describe('Testes de Criacao de Chamado', () => {
+test.describe('Testes de Criacao de Chamado - Monitoramento de Lavoura', () => {
   test('Criar chamado: Monitoramento de Lavoura - Metodo detalhado', async ({ page, request }) => {
-    const documentoTeste = agricultores.teste1;
+    // Cada teste usa um agricultor diferente do pool para evitar conflitos
+    const documentoTeste = getAgricultor('Finalizado não regularizado', 0, 'createTicket.spec.ts');
 
-    // Prepara agricultor - ja garante que esta em meus-chamados
     await CropMonitoringHelper.prepararAgricultorParaChamado(page, request, documentoTeste);
-
-    // Opcional: validacao extra para garantir contexto correto
-    await CropMonitoringHelper.validarEstaNaPaginaMeusChamados(page);
 
     const cropPage = new CropMonitoringPage(page);
 
@@ -53,9 +44,8 @@ test.describe('Testes de Criacao de Chamado', () => {
     page,
     request,
   }) => {
-    const documentoTeste = agricultores.teste2;
+    const documentoTeste = getAgricultor('Finalizado não regularizado', 1, 'createTicket.spec.ts');
 
-    // Prepara agricultor - ja garante que esta em meus-chamados
     await CropMonitoringHelper.prepararAgricultorParaChamado(page, request, documentoTeste);
 
     const cropPage = new CropMonitoringPage(page);
@@ -75,9 +65,8 @@ test.describe('Testes de Criacao de Chamado', () => {
   });
 
   test('Criar chamado: Com dados diferentes', async ({ page, request }) => {
-    const documentoTeste = agricultores.teste3;
+    const documentoTeste = getAgricultor('Finalizado não regularizado', 2, 'createTicket.spec.ts');
 
-    // Prepara agricultor - ja garante que esta em meus-chamados
     await CropMonitoringHelper.prepararAgricultorParaChamado(page, request, documentoTeste);
 
     const cropPage = new CropMonitoringPage(page);
