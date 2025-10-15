@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { assertEnvVars } from '@/support/utils/env';
 import { SeedReservedLegalPage } from '../../../pages/seed-pages/SeedReservedLegalPage';
 import { CropMonitoringHelper } from '../../../support/services/crop-monitoring.helper';
-import { AGRICULTORES_POOL } from '../../../support/utils/env-agricultores';
+import { getAgricultor } from '../../../support/utils/env-agricultores';
 
 assertEnvVars(
   ['ADMIN_CPF', 'ADMIN_PASSWORD', 'BASE_URL', 'API_BASE_URL'],
@@ -46,7 +46,11 @@ test.describe('Testes de Criacao de Chamado - Semente Reservada Legal', () => {
     page,
     request,
   }) => {
-    const documentoTeste = AGRICULTORES_POOL['Finalizado não regularizado'][0];
+    const documentoTeste = getAgricultor(
+      'Finalizado não regularizado',
+      0,
+      'createTicketSeed.spec.ts'
+    );
 
     // Login único feito dentro do helper
     await CropMonitoringHelper.prepararAgricultorParaChamado(page, request, documentoTeste);
@@ -153,7 +157,11 @@ test.describe('Testes de Criacao de Chamado - Semente Reservada Legal', () => {
     page,
     request,
   }) => {
-    const documentoTeste = AGRICULTORES_POOL['Finalizado não regularizado'][1];
+    const documentoTeste = getAgricultor(
+      'Finalizado não regularizado',
+      1,
+      'createTicketSeed.spec.ts'
+    );
 
     await CropMonitoringHelper.prepararAgricultorParaChamado(page, request, documentoTeste);
 
@@ -184,7 +192,7 @@ test.describe('Testes de Criacao de Chamado - Semente Reservada Legal', () => {
     page,
     request,
   }) => {
-    const documentoTeste = AGRICULTORES_POOL['Definindo auditor'][0];
+    const documentoTeste = getAgricultor('Definindo auditor', 0, 'createTicketSeed.spec.ts');
 
     await test.step('Preparar agricultor com status "Definindo auditor"', async () => {
       await CropMonitoringHelper.prepararAgricultorParaChamado(
@@ -239,7 +247,7 @@ test.describe('Testes de Criacao de Chamado - Semente Reservada Legal', () => {
     page,
     request,
   }) => {
-    const documentoTeste = AGRICULTORES_POOL['Em agendamento'][1];
+    const documentoTeste = getAgricultor('Em agendamento', 1, 'createTicketSeed.spec.ts');
 
     await test.step('Preparar agricultor com status "Em agendamento"', async () => {
       await CropMonitoringHelper.prepararAgricultorParaChamado(
@@ -294,7 +302,7 @@ test.describe('Testes de Criacao de Chamado - Semente Reservada Legal', () => {
     page,
     request,
   }) => {
-    const documentoTeste = AGRICULTORES_POOL['Agendado'][1];
+    const documentoTeste = getAgricultor('Agendado', 1, 'createTicketSeed.spec.ts');
 
     await test.step('Preparar agricultor com status "Agendado"', async () => {
       await CropMonitoringHelper.prepararAgricultorParaChamado(
@@ -349,7 +357,7 @@ test.describe('Testes de Criacao de Chamado - Semente Reservada Legal', () => {
     page,
     request,
   }) => {
-    const documentoTeste = AGRICULTORES_POOL['Em Análise Backoffice'][1];
+    const documentoTeste = getAgricultor('Em Análise Backoffice', 1, 'createTicketSeed.spec.ts');
 
     await test.step('Preparar agricultor com status "Em Análise Backoffice"', async () => {
       await CropMonitoringHelper.prepararAgricultorParaChamado(
@@ -506,7 +514,7 @@ test.describe('Testes de Criacao de Chamado - Semente Reservada Legal', () => {
     page,
     request,
   }) => {
-    const documentoTeste = AGRICULTORES_POOL['Análise final'][0];
+    const documentoTeste = getAgricultor('Análise final', 0, 'createTicketSeed.spec.ts');
 
     await test.step('Preparar agricultor com status "Análise final"', async () => {
       await CropMonitoringHelper.prepararAgricultorParaChamado(
@@ -663,7 +671,7 @@ test.describe('Testes de Criacao de Chamado - Semente Reservada Legal', () => {
     page,
     request,
   }) => {
-    const documentoTeste = AGRICULTORES_POOL['Aguardando pagamento'][1];
+    const documentoTeste = getAgricultor('Aguardando pagamento', 1, 'createTicketSeed.spec.ts');
 
     await test.step('Preparar agricultor com status "Aguardando pagamento"', async () => {
       await CropMonitoringHelper.prepararAgricultorParaChamado(
@@ -821,7 +829,11 @@ test.describe('Testes de Criacao de Chamado - Semente Reservada Legal', () => {
     page,
     request,
   }) => {
-    const documentoTeste = AGRICULTORES_POOL['Finalizado pendente regularização'][1];
+    const documentoTeste = getAgricultor(
+      'Finalizado pendente regularização',
+      1,
+      'createTicketSeed.spec.ts'
+    );
 
     await test.step('Preparar agricultor com status "Finalizado pendente regularização"', async () => {
       await CropMonitoringHelper.prepararAgricultorParaChamado(
@@ -915,7 +927,7 @@ test.describe('Testes de Criacao de Chamado - Semente Reservada Legal', () => {
     page,
     request,
   }) => {
-    const documentoTeste = AGRICULTORES_POOL['Finalizado regularizado'][0];
+    const documentoTeste = getAgricultor('Finalizado regularizado', 0, 'createTicketSeed.spec.ts');
 
     await test.step('Preparar agricultor com status "Finalizado regularizado"', async () => {
       await CropMonitoringHelper.prepararAgricultorParaChamado(
@@ -1009,7 +1021,11 @@ test.describe('Testes de Criacao de Chamado - Semente Reservada Legal', () => {
     page,
     request,
   }) => {
-    const documentoTeste = AGRICULTORES_POOL['Finalizado auditoria recusada'][0];
+    const documentoTeste = getAgricultor(
+      'Finalizado auditoria recusada',
+      0,
+      'createTicketSeed.spec.ts'
+    );
 
     await test.step('Preparar agricultor com status "Finalizado auditoria recusada"', async () => {
       await CropMonitoringHelper.prepararAgricultorParaChamado(
@@ -1103,7 +1119,11 @@ test.describe('Testes de Criacao de Chamado - Semente Reservada Legal', () => {
     page,
     request,
   }) => {
-    const documentoTeste = AGRICULTORES_POOL['Finalizado auditoria não realizada'][0];
+    const documentoTeste = getAgricultor(
+      'Finalizado auditoria não realizada',
+      0,
+      'createTicketSeed.spec.ts'
+    );
 
     await test.step('Preparar agricultor com status "Finalizado auditoria não realizada"', async () => {
       await CropMonitoringHelper.prepararAgricultorParaChamado(
@@ -1197,7 +1217,11 @@ test.describe('Testes de Criacao de Chamado - Semente Reservada Legal', () => {
     page,
     request,
   }) => {
-    const documentoTeste = AGRICULTORES_POOL['Finalizado não regularizado'][2];
+    const documentoTeste = getAgricultor(
+      'Finalizado não regularizado',
+      2,
+      'createTicketSeed.spec.ts'
+    );
 
     await test.step('Preparar agricultor com status "Finalizado não regularizado"', async () => {
       await CropMonitoringHelper.prepararAgricultorParaChamado(
@@ -1290,7 +1314,7 @@ test.describe('Testes de Criacao de Chamado - Semente Reservada Legal', () => {
     page,
     request,
   }) => {
-    const documentoTeste = AGRICULTORES_POOL['Em monitoramento'][1];
+    const documentoTeste = getAgricultor('Em monitoramento', 1, 'createTicketSeed.spec.ts');
 
     await test.step('Preparar agricultor com status "Em monitoramento"', async () => {
       await CropMonitoringHelper.prepararAgricultorParaChamado(

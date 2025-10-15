@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { assertEnvVars } from '@/support/utils/env';
 import { CropMonitoringHelper } from '../../../support/services/crop-monitoring.helper';
-import { AGRICULTORES_POOL } from '../../../support/utils/env-agricultores';
+import { getAgricultor } from '../../../support/utils/env-agricultores';
 
 assertEnvVars(
   ['ADMIN_CPF', 'ADMIN_PASSWORD', 'BASE_URL', 'API_BASE_URL'],
@@ -16,7 +16,11 @@ test.describe('Testes de Criacao de Chamado - Armazenamento de Grãos', () => {
     page,
     request,
   }) => {
-    const documentoTeste = AGRICULTORES_POOL['Finalizado não regularizado'][2];
+    const documentoTeste = getAgricultor(
+      'Finalizado não regularizado',
+      2,
+      'createTicketSilo.spec.ts'
+    );
 
     // Login único feito dentro do helper
     await CropMonitoringHelper.prepararAgricultorParaChamado(page, request, documentoTeste);
